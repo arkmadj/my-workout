@@ -1,7 +1,8 @@
-FROM mongo:7.0.0-rc6
+FROM mongo:7.0
 
-ADD docker/mongo-init.sh /tmp/mongo-init.sh
+COPY docker/mongo-init.sh /tmp/mongo-init.sh
 
-ADD lib/dump/prod /tmp/
+# mongorestore maps <dir>/<database>/<collection>.bson to database.collection
+COPY server/db/seed/ /tmp/dump/db/
 
 CMD [ "/tmp/mongo-init.sh" ]

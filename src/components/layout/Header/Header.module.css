@@ -1,0 +1,134 @@
+/* ============================================================================
+   Header Component Styles
+   ============================================================================ */
+
+/* Header container */
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  min-height: 48px;
+}
+
+/* Logo link wrapper */
+.logoLink {
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 6px 10px;
+  border-radius: 8px;
+  transition: all 0.2s ease;
+}
+
+.logoLink:hover {
+  background-color: rgba(0, 0, 0, 0.05);
+  transform: translateY(-1px);
+}
+
+.logoLinkDark:hover {
+  background-color: rgba(255, 255, 255, 0.08);
+}
+
+/* Logo image */
+.logo {
+  width: 32px;
+  height: 32px;
+  object-fit: contain;
+  transition: transform 0.2s ease;
+}
+
+.logoLink:hover .logo {
+  transform: rotate(-5deg) scale(1.05);
+}
+
+/* App title */
+.title {
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: #1a1b1e;
+  letter-spacing: -0.01em;
+  transition: color 0.2s ease;
+}
+
+.titleDark {
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: #ffffff;
+  letter-spacing: -0.01em;
+  transition: color 0.2s ease;
+}
+
+/* Right actions container */
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Action icon wrapper for consistent sizing */
+.actionWrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Menu item links */
+.menuLink {
+  text-decoration: none;
+  color: inherit;
+  display: block;
+}
+
+/* Avatar styling */
+.avatar {
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.avatar:hover {
+  transform: scale(1.05);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+/* Theme toggle button */
+.themeToggle {
+  transition: all 0.2s ease;
+}
+
+.themeToggle:hover {
+  transform: rotate(15deg);
+}
+
+/* Responsive adjustments */
+@media screen and (max-width: 560px) {
+  .title,
+  .titleDark {
+    display: none;
+  }
+
+  .header {
+    min-height: 42px;
+  }
+
+  .actions {
+    gap: 4px;
+  }
+
+  .logoLink {
+    padding: 4px 6px;
+  }
+
+  .logo {
+    width: 28px;
+    height: 28px;
+  }
+}
+
+@media screen and (max-width: 400px) {
+  .actions {
+    gap: 2px;
+  }
+}

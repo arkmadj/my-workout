@@ -1,7 +1,11 @@
 #!/bin/bash
+# Seeds the `exercises` collection of the `db` database.
+# mongorestore reads exercises.metadata.json (indexes/options) alongside the .bson.
+# Re-running is safe: existing documents are skipped as duplicate keys.
+set -e
 
-mongoimport --authenticationDatabase=admin --uri mongodb://mongoadmin:secret@mongodb/db --collection exercises --type json --file /tmp/exercises.metadata.json
-mongoimport --authenticationDatabase=admin --uri mongodb://mongoadmin:secret@mongodb/db --collection users --type json --file /tmp/users.metadata.json
-
-mongorestore --authenticationDatabase=admin --uri mongodb://mongoadmin:secret@mongodb/db --collection exercises /tmp/exercises.bson
-mongorestore --authenticationDatabase=admin --uri mongodb://mongoadmin:secret@mongodb/db --collection users /tmp/users.bson
+mongorestore \
+  --authenticationDatabase=admin \
+  --uri "mongodb://mongoadmin:secret@mongodb" \
+  --nsInclude "db.exercises" \
+  /tmp/dump

@@ -1,0 +1,191 @@
+/* ============================================================================
+   Footer Component Styles
+   ============================================================================ */
+
+/* Footer container */
+.footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  min-height: 48px;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+/* ============================================================================
+   Social Links Section
+   ============================================================================ */
+
+.socialSection {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Individual social link */
+.socialLink {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px;
+  border-radius: 10px;
+  transition: all 0.2s ease;
+  text-decoration: none;
+}
+
+.socialLink:hover {
+  background-color: rgba(0, 0, 0, 0.06);
+  transform: translateY(-2px);
+}
+
+.socialLinkDark:hover {
+  background-color: rgba(255, 255, 255, 0.08);
+}
+
+/* Social icon button styling */
+.socialIcon {
+  transition: all 0.2s ease;
+}
+
+.socialLink:hover .socialIcon {
+  transform: scale(1.1);
+}
+
+/* Individual brand colors on hover */
+.socialLink.github:hover .socialIcon {
+  color: #333;
+}
+
+.socialLinkDark.github:hover .socialIcon {
+  color: #f0f6fc;
+}
+
+.socialLink.twitter:hover .socialIcon {
+  color: #1da1f2;
+}
+
+.socialLink.email:hover .socialIcon {
+  color: #ea4335;
+}
+
+/* ============================================================================
+   Navigation Links Section
+   ============================================================================ */
+
+.navSection {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+/* Navigation link with pill style */
+.navLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: #64748b;
+  text-decoration: none;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+}
+
+.navLink:hover {
+  background-color: rgba(0, 0, 0, 0.05);
+  color: #334155;
+  transform: translateY(-1px);
+}
+
+.navLinkDark {
+  color: #94a3b8;
+}
+
+.navLinkDark:hover {
+  background-color: rgba(255, 255, 255, 0.08);
+  color: #e2e8f0;
+}
+
+/* Donate link with special styling */
+.donateLink {
+  background: linear-gradient(
+    135deg,
+    rgba(255, 119, 119, 0.1) 0%,
+    rgba(255, 182, 193, 0.1) 100%
+  );
+  color: #e74c3c;
+}
+
+.donateLink:hover {
+  background: linear-gradient(
+    135deg,
+    rgba(255, 119, 119, 0.2) 0%,
+    rgba(255, 182, 193, 0.2) 100%
+  );
+  color: #c0392b;
+}
+
+.donateLinkDark {
+  background: linear-gradient(
+    135deg,
+    rgba(255, 119, 119, 0.15) 0%,
+    rgba(255, 182, 193, 0.1) 100%
+  );
+  color: #ff7777;
+}
+
+.donateLinkDark:hover {
+  background: linear-gradient(
+    135deg,
+    rgba(255, 119, 119, 0.25) 0%,
+    rgba(255, 182, 193, 0.2) 100%
+  );
+  color: #ff9999;
+}
+
+/* Separator dot between nav links */
+.separator {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background-color: #cbd5e1;
+  margin: 0 4px;
+}
+
+.separatorDark {
+  background-color: #475569;
+}
+
+/* ============================================================================
+   Responsive Adjustments
+   ============================================================================ */
+
+@media screen and (max-width: 560px) {
+  .footer {
+    flex-direction: column;
+    gap: 12px;
+    padding: 8px 0;
+  }
+
+  .socialSection {
+    order: 2;
+  }
+
+  .navSection {
+    order: 1;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .navLink {
+    padding: 6px 12px;
+    font-size: 0.8125rem;
+  }
+
+  .separator {
+    display: none;
+  }
+}

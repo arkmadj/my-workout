@@ -1,0 +1,55 @@
+/* Equipment Card Animations */
+.equipment-card {
+  transition: all 300ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.equipment-card:hover {
+  transform: translateY(-6px) scale(1.02);
+}
+
+.equipment-card:active {
+  transform: translateY(-3px) scale(1.01);
+  transition: all 100ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Dark mode hover shadow */
+.equipment-card.dark:hover {
+  box-shadow:
+    0 12px 40px rgba(59, 130, 246, 0.45),
+    0 0 0 1px rgba(96, 165, 250, 0.2);
+  border-color: #60a5fa;
+}
+
+/* Light mode hover shadow */
+.equipment-card.light:hover {
+  box-shadow:
+    0 12px 40px rgba(59, 130, 246, 0.4),
+    0 0 0 1px rgba(59, 130, 246, 0.15);
+  border-color: #3b82f6;
+}
+
+/* Equipment Image Animation */
+.equipment-image {
+  transition: transform 300ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.equipment-card:hover .equipment-image {
+  transform: scale(1.1) rotate(2deg);
+}
+
+/* Checkmark Badge Animation */
+.checkmark-badge {
+  transition: all 300ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.equipment-card:hover .checkmark-badge {
+  opacity: 1;
+}
+
+.equipment-card:hover .checkmark-badge.selected {
+  transform: scale(1.15) rotate(10deg);
+}
+
+.equipment-card:hover .checkmark-badge.unselected {
+  transform: scale(1.05);
+}

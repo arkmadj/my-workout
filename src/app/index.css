@@ -1,0 +1,243 @@
+@import 'tailwindcss';
+
+/* Custom theme configuration */
+@theme {
+  /* Custom xs breakpoint (36em/576px) */
+  --breakpoint-xs: 36rem;
+}
+
+/* Enable dark mode with class strategy */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ============================================================================
+   Theme Transition Styles
+   ============================================================================ */
+
+/* Smooth transitions for theme switching on all elements */
+html {
+  transition:
+    background-color 300ms ease-in-out,
+    color 300ms ease-in-out;
+}
+
+/* Apply smooth transitions to all elements that change with theme */
+* {
+  transition-property:
+    background-color, border-color, color, fill, stroke, box-shadow;
+  transition-duration: 300ms;
+  transition-timing-function: ease-in-out;
+}
+
+/* Preserve existing transitions for elements with specific animations */
+.illustration-light path,
+.illustration-dark path,
+.loader-spinner,
+.loader-float,
+.loader-quote-enter,
+.loader-shimmer-text,
+.muscle.enabled.active {
+  /* These elements keep their specific transition/animation properties */
+  transition-property:
+    background-color, border-color, color, fill, stroke, box-shadow, transform,
+    filter, opacity;
+}
+
+/* ============================================================================
+   Muscle Illustration Styles (TailwindCSS-compatible)
+   ============================================================================ */
+
+/* Base SVG path styles with smooth transitions */
+.illustration-light path,
+.illustration-dark path {
+  @apply relative z-0;
+  transition:
+    fill 300ms ease-in-out,
+    transform 150ms ease-out,
+    filter 300ms ease-in-out;
+}
+
+/* Empty and muscle element base fills */
+.illustration-light .empty,
+.illustration-light .muscle {
+  @apply fill-gray-400;
+  transition: fill 300ms ease-in-out;
+}
+
+.illustration-dark .empty,
+.illustration-dark .muscle {
+  @apply fill-[#2c2e33];
+  transition: fill 300ms ease-in-out;
+}
+
+/* Muscle container - clickable areas */
+.muscleContainer {
+  @apply z-1 cursor-pointer;
+}
+
+/* Enabled muscles - have available exercises (more prominent) */
+.illustration-light .muscle.enabled {
+  @apply fill-gray-500;
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.1));
+  transition:
+    fill 300ms ease-in-out,
+    filter 300ms ease-in-out,
+    transform 150ms ease-out;
+}
+
+.illustration-dark .muscle.enabled {
+  @apply fill-[#5c5f66];
+  filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.2));
+  transition:
+    fill 300ms ease-in-out,
+    filter 300ms ease-in-out,
+    transform 150ms ease-out;
+}
+
+/* Hover state for enabled muscles - vibrant blue with glow */
+.muscle.enabled.hover {
+  @apply fill-blue-400 cursor-pointer;
+  filter: drop-shadow(0 0 8px rgba(59, 130, 246, 0.5));
+  transform: scale(1.02);
+  transform-origin: center;
+  transition:
+    fill 300ms ease-in-out,
+    filter 150ms ease-out,
+    transform 150ms ease-out;
+}
+
+/* Active (selected) muscles - strong blue with enhanced visibility */
+.muscle.enabled.active {
+  @apply fill-blue-500;
+  filter: drop-shadow(0 0 6px rgba(59, 130, 246, 0.4));
+  transition:
+    fill 300ms ease-in-out,
+    filter 300ms ease-in-out,
+    transform 150ms ease-out;
+}
+
+/* Hover over already selected muscle - slightly lighter with glow */
+.muscle.enabled.active.hover {
+  @apply fill-blue-400 cursor-pointer;
+  filter: drop-shadow(0 0 10px rgba(59, 130, 246, 0.6));
+  transform: scale(1.02);
+  transform-origin: center;
+  transition:
+    fill 300ms ease-in-out,
+    filter 150ms ease-out,
+    transform 150ms ease-out;
+}
+
+/* Pulse animation for selected muscles */
+@keyframes muscle-pulse {
+  0%,
+  100% {
+    filter: drop-shadow(0 0 4px rgba(59, 130, 246, 0.3));
+  }
+  50% {
+    filter: drop-shadow(0 0 8px rgba(59, 130, 246, 0.5));
+  }
+}
+
+.muscle.enabled.active {
+  animation: muscle-pulse 2s ease-in-out infinite;
+}
+
+/* Disabled muscles (no exercises available) - more muted appearance */
+.illustration-light .muscle:not(.enabled) {
+  @apply fill-gray-300;
+  opacity: 0.6;
+  cursor: not-allowed;
+  transition:
+    fill 300ms ease-in-out,
+    opacity 300ms ease-in-out;
+}
+
+.illustration-dark .muscle:not(.enabled) {
+  @apply fill-[#25262b];
+  opacity: 0.5;
+  cursor: not-allowed;
+  transition:
+    fill 300ms ease-in-out,
+    opacity 300ms ease-in-out;
+}
+
+/* ============================================================================
+   Fullscreen Loader Animations
+   ============================================================================ */
+
+/* Smooth spinner rotation with easing */
+@keyframes loader-spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+/* Pulsing glow effect for spinner */
+@keyframes loader-pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(59, 130, 246, 0.4);
+  }
+  50% {
+    box-shadow: 0 0 20px 4px rgba(59, 130, 246, 0.2);
+  }
+}
+
+/* Fade in animation */
+@keyframes loader-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Quote text shimmer effect */
+@keyframes loader-shimmer {
+  0% {
+    background-position: -200% center;
+  }
+  100% {
+    background-position: 200% center;
+  }
+}
+
+/* Floating animation for the spinner container */
+@keyframes loader-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+/* Custom loader spinner class */
+.loader-spinner {
+  animation:
+    loader-spin 1s cubic-bezier(0.4, 0.15, 0.6, 0.85) infinite,
+    loader-pulse 2s ease-in-out infinite;
+}
+
+/* Floating container animation */
+.loader-float {
+  animation: loader-float 3s ease-in-out infinite;
+}
+
+/* Quote fade in animation */
+.loader-quote-enter {
+  animation: loader-fade-in 0.5s ease-out forwards;
+}
+
+/* Shimmer text effect */
+.loader-shimmer-text {
+  background-size: 200% auto;
+  animation: loader-shimmer 3s linear infinite;
+}

@@ -1,17 +1,16 @@
-version: '3.7'
 services:
   workout-lol:
-    build: 
+    build:
       context: ..
       dockerfile: docker/dockerfile
     ports:
-      - 3000:3000
+      - 3000:3001
     depends_on:
       mongodb:
         condition: service_healthy
 
   mongodb:
-    image: mongo:7.0.0-rc6
+    image: mongo:7.0
     environment:
       - MONGO_INITDB_ROOT_USERNAME=mongoadmin
       - MONGO_INITDB_ROOT_PASSWORD=secret
