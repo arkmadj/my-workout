@@ -15,87 +15,115 @@
 
 ## About
 
-A free and open-source web application to create personalized workout routines based on your available equipment and target muscle groups. Built with a modern React + Vite frontend and Express backend.
+A free and open-source web app for building workout routines from the equipment you have and the muscles you want to train. You can use it at [workout.lol](https://workout.lol) or host it yourself.
 
 ## Features
 
-- **Equipment-Based Filtering**: Select from 8 equipment types (Bodyweight, Dumbbell, Barbell, Kettlebell, Band, Plate, Pull-up bar, Bench)
-- **Muscle Group Targeting**: Target 15+ muscle groups including Chest, Back, Arms, Shoulders, Core, and Legs
-- **Guided Workout Creation**: Step-by-step stepper interface to create customized workouts
-- **Exercise Library**: Comprehensive exercise database with difficulty levels (Beginner, Intermediate, Advanced)
-- **Workout Tracking**: Calendar view to track completed workouts and progress
-- **User Accounts**: Sign up with email/password or social auth (Google, Twitter)
-- **Public Profiles**: Share your workout history via shareable profile links
-- **Dark/Light Mode**: Toggle between color schemes
-- **Responsive Design**: Works on desktop and mobile devices
+- **Equipment-based filtering**: choose from 8 equipment types (bodyweight, dumbbell, barbell, kettlebell, band, plate, pull-up bar, bench)
+- **Muscle targeting**: pick muscle groups on an interactive body diagram (14 groups)
+- **Guided builder**: a step-by-step flow from equipment → muscles → exercises → workout
+- **Workout templates**: 7 ready-made routines (Full Body Beginner, Push/Pull Split, …) to start from
+- **Exercise library**: exercises with demo videos and difficulty levels (Beginner, Intermediate, Advanced)
+- **Workout tracking**: log sets, see your history, and repeat past workouts from a contribution-style calendar
+- **Accounts**: email/password, Google or X (Twitter) sign-in; works without an account too, using local storage
+- **Public profiles**: share your workout history at `/u/<username>`
+- **Dark/light mode** and a responsive layout for mobile and desktop
 
 ## Tech Stack
 
-- **Frontend**: React 18, Vite, Tailwind CSS, TanStack Query, TypeScript
-- **Backend**: Express.js, Node.js
-- **Database**: MongoDB
-- **Authentication**: Passport.js (Local, Google OAuth, Twitter OAuth)
-- **Testing**: Vitest, Testing Library
+| Area     | Tools                                                    |
+| -------- | -------------------------------------------------------- |
+| Frontend | React 18, TypeScript, Vite, Tailwind CSS, TanStack Query |
+| Backend  | Node.js, Express, Passport.js (local, Google, X)         |
+| Database | MongoDB                                                  |
+| Testing  | Vitest, Testing Library                                  |
+| Tooling  | ESLint, Prettier, Husky + lint-staged, Yarn 4            |
 
-## Link
+## Getting Started
 
-You can self-host the project or use the web app at [workout.lol](https://workout.lol).
+### Prerequisites
 
-## Steps to run it locally
+- **Node.js 22.6 or newer**: the server runs TypeScript directly via `--experimental-strip-types`
+- **Yarn 4**: run `corepack enable` once and the version pinned in `package.json` is used automatically
+- **MongoDB**: a local install or a free [MongoDB Atlas](https://www.mongodb.com/atlas) cluster
 
-1. Clone the repository to your local machine:
+### Run locally
+
+1. Clone the repository and install dependencies (this also installs the git hooks):
 
    ```bash
    git clone https://github.com/Vincenius/workout-lol.git
-   ```
-
-2. Navigate to the app directory:
-
-   ```bash
    cd workout-lol
+   yarn install
    ```
 
-3. Install the necessary dependencies:
-
-   ```bash
-   yarn
-   ```
-
-4. Set up MongoDB (see [docs/MONGODB_SETUP.md](docs/MONGODB_SETUP.md) for detailed instructions):
-   - Install MongoDB locally or use MongoDB Atlas
-   - Seed the exercises: `mongorestore --uri mongodb://localhost:27017/workout-lol --collection exercises server/db/seed/exercises.bson`
-
-5. Copy `.env.dist` to `.env` and configure the environment variables:
+2. Create your environment file and fill it in (see [Environment variables](#environment-variables)):
 
    ```bash
    cp .env.dist .env
    ```
 
-   Required variables:
-   - `MONGODB_URI` - MongoDB connection string
-   - `SESSION_SECRET` - Secret for signing session cookies
-   - Optional: `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, `TWITTER_CLIENT_ID`, `TWITTER_CLIENT_SECRET` for social auth
-
-6. Start the development server (runs both Vite frontend and Express backend):
+3. Seed the exercises into MongoDB (more options in [docs/MONGODB_SETUP.md](docs/MONGODB_SETUP.md)):
 
    ```bash
-   npm run dev
+   mongorestore --uri mongodb://localhost:27017/workout-lol \
+     --collection exercises \
+     server/db/seed/exercises.bson
    ```
 
-7. Open your browser to http://localhost:3000 (Vite dev server; the API runs on :3001 and is proxied under `/api`)
+4. Start the frontend and API together:
 
-### Additional Scripts
+   ```bash
+   yarn dev
+   ```
 
-| Script                                          | Description                                      |
-| ----------------------------------------------- | ------------------------------------------------ |
-| `npm run build`                                 | Build the frontend for production (`dist/`)      |
-| `npm run start`                                 | Start the production API server                  |
-| `npm run test` / `test:watch` / `test:coverage` | Run the Vitest suite                             |
-| `npm run typecheck`                             | Type-check with `tsc`                            |
-| `npm run lint` / `lint:fix`                     | Lint JS/TS with ESLint                           |
-| `npm run format`                                | Format everything with Prettier                  |
-| `npm run db:scrape`                             | Scrape exercise data into `data.json`            |
-| `npm run db:seed`                               | Seed the `exercises` collection from `data.json` |
+5. Open http://localhost:3000. The Express API runs on port 3001, and Vite proxies `/api` to it.
+
+To try the app on your phone, type `qr` and press Enter in the dev terminal for a QR code with your local network URL. Type `keys` to see the other shortcuts.
+
+### Environment variables
+
+| Variable                                     | Required      | Description                                                            |
+| -------------------------------------------- | ------------- | ---------------------------------------------------------------------- |
+| `MONGODB_URI`                                | Yes           | MongoDB connection string                                              |
+| `SESSION_SECRET`                             | In production | Signs session cookies. The server won't start in production without it |
+| `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`   | No            | Enables Google sign-in                                                 |
+| `TWITTER_CLIENT_ID`, `TWITTER_CLIENT_SECRET` | No            | Enables X (Twitter) sign-in. Setup steps are in `.env.dist`            |
+| `PORT`                                       | No            | API port (default `3001`; the next free port is used if it's taken)    |
+
+### Run with Docker
+
+Docker Compose starts the app, a MongoDB container, and a one-off job that seeds the exercises.
+
+```bash
+cp .env.docker .env          # keep MONGODB_URI as-is to use the bundled MongoDB
+docker compose -f docker/docker-compose.yml up -d --build
+```
+
+Then open http://localhost:3000 (`docker ps` shows when the containers are up).
+
+### Production build
+
+```bash
+yarn build                                    # builds the frontend into dist/
+NODE_ENV=production SESSION_SECRET=… yarn start   # API also serves dist/
+```
+
+## Scripts
+
+| Script                                       | Description                                                      |
+| -------------------------------------------- | ---------------------------------------------------------------- |
+| `yarn dev`                                   | Run the Vite dev server and the API together                     |
+| `yarn dev:client` / `yarn dev:server`        | Run only the frontend or only the API                            |
+| `yarn build`                                 | Build the frontend for production (`dist/`)                      |
+| `yarn start`                                 | Start the API server (serves `dist/` when `NODE_ENV=production`) |
+| `yarn preview`                               | Preview the production build with Vite                           |
+| `yarn test` / `test:watch` / `test:coverage` | Run the Vitest suite                                             |
+| `yarn typecheck`                             | Type-check the app, server and tooling                           |
+| `yarn lint` / `lint:fix`                     | Lint JS and TS with ESLint                                       |
+| `yarn format`                                | Format everything with Prettier                                  |
+| `yarn db:scrape`                             | Scrape exercise data into `data.json`                            |
+| `yarn db:seed [file]`                        | Load exercises from `data.json` (or `file`) into MongoDB         |
 
 ## Project Structure
 
@@ -103,59 +131,41 @@ You can self-host the project or use the web app at [workout.lol](https://workou
 ├── index.html              # Vite HTML entry
 ├── public/                 # Static assets served as-is (icons, equipment images, manifest)
 ├── src/                    # React frontend
-│   ├── app/                # App shell: entry point (main.jsx), routes (App.jsx), global CSS
+│   ├── app/                # App shell: entry point, routes, global CSS
 │   ├── pages/              # Route-level screens (Home, Profile, SignIn, ...)
-│   ├── features/           # Domain modules — each owns its components, hooks, constants, validation
-│   │   ├── workout/        # Workout builder: equipment, muscles, exercises, calendar, history table
-│   │   ├── profile/        # Profile form, public profile, useGetUserBySlug
+│   ├── features/           # Domain modules, each with its own components, hooks, constants
+│   │   ├── workout/        # Workout builder: equipment, muscles, exercises, calendar, history
+│   │   ├── profile/        # Profile form and public profile
 │   │   └── auth/           # Sign-in / sign-up validation
-│   ├── components/         # Shared, feature-agnostic components
+│   ├── components/         # Shared components
 │   │   ├── ui/             # Design-system primitives (Button, Modal, Text, ...)
 │   │   ├── layout/         # Layout, Header, Footer
 │   │   └── feedback/       # ErrorBoundary, EmptyState, FullscreenLoader, InfoCard
 │   ├── contexts/           # React contexts (Auth, Theme)
-│   ├── hooks/              # Shared hooks (useAccount, useDisclosure, useWindowSize)
+│   ├── hooks/              # Shared hooks (useAccount, useLocalStorage, useWindowSize, ...)
 │   ├── lib/                # API client and TanStack Query setup
 │   ├── constants/          # Static app data (quotes, SEO)
-│   ├── types/              # Shared TypeScript types and ambient declarations
+│   ├── types/              # Shared TypeScript types
 │   ├── utils/              # Pure helpers (clipboard, random, theme, ...)
 │   ├── assets/             # Source assets imported by code
 │   └── test/               # Vitest setup
 ├── server/                 # Express API
-│   ├── index.ts            # Server entry, auth (Passport) and route wiring
-│   ├── db/                 # MongoDB access layer
-│   └── routes/             # API route handlers (+ colocated tests)
-├── scripts/db/             # One-off data scripts (scraper, seeder)
+│   ├── index.ts            # Server entry: sessions, Passport auth, route wiring
+│   ├── auth/               # Password hashing
+│   ├── db/                 # MongoDB access layer and exercise seed data (db/seed/)
+│   └── routes/             # API route handlers
+├── scripts/db/             # Data scripts (scraper, seeder)
 ├── tooling/vite/           # Custom Vite plugins (dev QR code, keybindings)
-├── docker/                 # Dockerfiles and docker-compose
-└── docs/                   # Additional documentation
+├── docker/                 # Dockerfiles, docker-compose, Mongo seed script
+└── docs/                   # Extra documentation (MongoDB setup)
 ```
 
-Conventions: tests live next to the file they test (`Foo.test.tsx`), and imports inside `src/` use the `@/` alias (`@/features/workout/...`).
+## Contributing
 
-## Steps to run it with Docker
-
-1. Clone the repository to your local machine:
-
-   ```bash
-   git clone https://github.com/Vincenius/workout-lol.git
-   ```
-
-2. Copy `.env.docker` to `.env` and configure (do not modify `MONGODB_URI` if using the MongoDB container):
-
-   ```bash
-   cp .env.docker .env
-   ```
-
-3. Run the Docker Compose file:
-
-   ```bash
-   docker compose -f docker/docker-compose.yml up -d --build
-   ```
-
-4. Wait for the applications to start (`docker ps` to check status)
-
-5. Open your browser to http://localhost:3000
+- Tests sit next to the code they cover (`Foo.tsx` → `Foo.test.tsx`).
+- Inside `src/`, import with the `@/` alias (for example `@/features/workout/...`), not long relative paths.
+- New UI building blocks go in `src/components/ui/`. Code for a single feature goes in that feature's folder under `src/features/`.
+- Each commit runs a pre-commit hook: lint and format the staged files, then type-check, then run the tests. Run `yarn lint && yarn typecheck && yarn test` before pushing to catch problems early.
 
 ## Contributors
 
